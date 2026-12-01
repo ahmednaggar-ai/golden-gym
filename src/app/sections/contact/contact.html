@@ -1,11 +1,27 @@
 <section class="section" id="contact">
   <div class="container">
-    <div class="cta">
-      <div>
-        <h2>أول أسبوع <span>علينا.</span></h2>
-        <p>احجز أسبوع تجربة مجاني — دخول كامل للصالة وكل الحصص.</p>
+    <div class="cta" id="free-session">
+      <div class="cta-copy">
+        <h2>أول حصة <span>علينا.</span></h2>
+        <p>احجز حصة تجربة مجانية مع كابتن — اختار البرنامج واليوم، وهنأكد معاك الميعاد على واتساب.</p>
       </div>
-      <a href="#join-form" class="btn">احجز أسبوعك المجاني</a>
+      <div class="booker">
+        <label class="sr-only" for="free-program">البرنامج</label>
+        <select id="free-program" [value]="freeProgram()" (change)="freeProgram.set(pick($event))">
+          @for (p of programs; track p.title) {
+            <option [value]="p.title">{{ p.title }}</option>
+          }
+        </select>
+        <label class="sr-only" for="free-day">اليوم</label>
+        <select id="free-day" [value]="freeDay()" (change)="freeDay.set(pick($event))">
+          @for (d of days; track d) {
+            <option [value]="d">{{ d }}</option>
+          }
+        </select>
+        <a class="btn" [href]="freeSessionLink()" target="_blank" rel="noopener">
+          <app-icon name="whatsapp" /> احجز حصتك المجانية
+        </a>
+      </div>
     </div>
 
     <div class="wrap">
@@ -44,7 +60,7 @@
             <app-icon name="check" />
             <div>
               <strong>شكرًا! وصلتنا رسالتك.</strong>
-              <p>هنكلمك خلال 24 ساعة عشان نحجزلك أسبوع التجربة.</p>
+              <p>هنكلمك خلال 24 ساعة عشان نأكد معاك ميعاد حصتك المجانية.</p>
             </div>
           </div>
         }
@@ -72,7 +88,7 @@
         <div class="field">
           <label for="c-interest">مهتم بـ</label>
           <select id="c-interest" formControlName="interest">
-            <option>أسبوع تجربة مجاني</option>
+            <option>حصة تجربة مجانية</option>
             @for (p of plans; track p.name) {
               <option>اشتراك {{ p.name }}</option>
             }

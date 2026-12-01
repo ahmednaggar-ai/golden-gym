@@ -1,0 +1,141 @@
+<section class="section section--alt" id="bmi">
+  <div class="container layout">
+    <!-- Inputs -->
+    <div class="copy">
+      <span class="eyebrow">اعرف أرقامك</span>
+      <h2>حاسبة <span class="text-gold">كتلة الجسم</span></h2>
+      <p>
+        حرّك المؤشر واعرف مؤشر كتلة جسمك (BMI) ووزنك المثالي في ثواني — وخد ترشيح للبرنامج
+        المناسب ليك.
+      </p>
+
+      <div class="controls">
+        <div class="control">
+          <div class="control-head">
+            <label for="bmi-height">الطول</label>
+            <span class="value"><strong>{{ height() }}</strong> سم</span>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="stepper" (click)="step('height', -1)" aria-label="تقليل الطول">
+              <app-icon name="minus" />
+            </button>
+            <input
+              id="bmi-height"
+              type="range"
+              [min]="limits.height[0]"
+              [max]="limits.height[1]"
+              [value]="height()"
+              [style.--fill.%]="fill('height')"
+              (input)="setFrom('height', $event)"
+            />
+            <button type="button" class="stepper" (click)="step('height', 1)" aria-label="زيادة الطول">
+              <app-icon name="plus" />
+            </button>
+          </div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="bmi-weight">الوزن</label>
+            <span class="value"><strong>{{ weight() }}</strong> كجم</span>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="stepper" (click)="step('weight', -1)" aria-label="تقليل الوزن">
+              <app-icon name="minus" />
+            </button>
+            <input
+              id="bmi-weight"
+              type="range"
+              [min]="limits.weight[0]"
+              [max]="limits.weight[1]"
+              [value]="weight()"
+              [style.--fill.%]="fill('weight')"
+              (input)="setFrom('weight', $event)"
+            />
+            <button type="button" class="stepper" (click)="step('weight', 1)" aria-label="زيادة الوزن">
+              <app-icon name="plus" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="legend">
+        @for (b of bands; track b.label) {
+          <li [class.on]="b === band()">
+            <span class="dot" [style.background]="b.color"></span>
+            {{ b.label }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Result -->
+    <div class="meter" [style.--band]="band().color" aria-live="polite">
+      <div class="gauge">
+        <svg viewBox="0 0 240 136" aria-hidden="true">
+          <path class="track" d="M20 120 A100 100 0 0 1 220 120" pathLength="100" />
+          @for (a of arcs; track a.color) {
+            <path
+              class="arc"
+              d="M20 120 A100 100 0 0 1 220 120"
+              pathLength="100"
+              [attr.stroke]="a.color"
+              [attr.stroke-dasharray]="a.dash"
+              [attr.stroke-dashoffset]="a.offset"
+            />
+          }
+          @for (t of ticks; track t.label) {
+            <text [attr.x]="t.x" [attr.y]="t.y" text-anchor="middle">{{ t.label }}</text>
+          }
+          <g class="needle" [style.transform]="'rotate(' + needle() + 'deg)'">
+            <line x1="120" y1="120" x2="120" y2="34" />
+          </g>
+          <circle class="hub" cx="120" cy="120" r="7" />
+        </svg>
+      </div>
+
+      <div class="readout">
+        <span class="bmi">{{ bmi() | number: '1.1-1' }}</span>
+        <span class="label">{{ band().label }}</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>وزنك المثالي</small>
+          <strong>{{ ideal().min }}–{{ ideal().max }} <span>كجم</span></strong>
+        </div>
+        <div class="stat">
+          @if (gap() > 0) {
+            <small>محتاج تخسر</small>
+            <strong>{{ gap() }} <span>كجم</span></strong>
+          } @else if (gap() < 0) {
+            <small>محتاج تزوّد</small>
+            <strong>{{ -gap() }} <span>كجم</span></strong>
+          } @else {
+            <small>الوضع الحالي</small>
+            <strong class="ok">في النطاق المثالي</strong>
+          }
+        </div>
+      </div>
+
+      <div class="advice">
+        <div class="rec">
+          <span class="rec-icon"><app-icon [name]="program().icon" /></span>
+          <div>
+            <small>البرنامج المرشّح ليك</small>
+            <strong>{{ program().title }}</strong>
+          </div>
+        </div>
+        <p>{{ band().advice }}</p>
+        <div class="actions">
+          <a class="btn btn--gold" [href]="assessLink()" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" /> احجز تقييم مجاني
+          </a>
+          <a class="btn btn--ghost" href="#programs">شوف البرامج</a>
+        </div>
+      </div>
+
+      <p class="note">* مؤشر تقريبي — مش بيفرّق بين العضل والدهون. التقييم في الجيم بيقيس تكوين جسمك بدقة.</p>
+    </div>
+  </div>
+</section>

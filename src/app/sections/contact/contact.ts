@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CONTACT, GYM, PLANS } from '../../core/gym-data';
+import { CONTACT, DAYS, GYM, PLANS, PROGRAMS, whatsappLink } from '../../core/gym-data';
 import { Icon } from '../../core/icon';
 import { revealHead, scrollFx, splitWords } from '../../core/scroll-fx';
 
@@ -20,12 +20,23 @@ export class Contact {
   protected readonly plans = PLANS;
   protected readonly sent = signal(false);
 
+  // Free trial session booking (banner): program + day → pre-filled WhatsApp request.
+  protected readonly programs = PROGRAMS;
+  protected readonly days = DAYS;
+  protected readonly freeProgram = signal(PROGRAMS[0].title);
+  protected readonly freeDay = signal<string>(DAYS[0]);
+  protected readonly freeSessionLink = computed(() =>
+    whatsappLink(
+      `السلام عليكم، عايز أحجز حصة تجربة مجانية في برنامج ${this.freeProgram()} يوم ${this.freeDay()}.`,
+    ),
+  );
+
   constructor() {
     scrollFx((fx, { q, isDesktop, rtl }) => {
       const { gsap } = fx;
       const [cta] = q('.cta');
       const [info] = q('.info');
-      const [form] = q('form');
+      const [form] = q('#join-form');
 
       // Gold banner opens as an expanding circular aperture; its headline rises word by word.
       gsap
@@ -40,7 +51,8 @@ export class Contact {
           0,
         )
         .from(splitWords(fx, cta.querySelector('h2')!), { yPercent: 115, opacity: 0, stagger: 0.08 }, 0.3)
-        .from(cta.querySelector('p'), { y: 24, opacity: 0 }, 0.5);
+        .from(cta.querySelector('p'), { y: 24, opacity: 0 }, 0.5)
+        .from(cta.querySelectorAll('.booker > select, .booker > a'), { y: 30, opacity: 0, stagger: 0.06 }, 0.55);
 
       revealHead(fx, info, rtl);
       gsap.from(q('.info li, .hours > div'), {
@@ -67,9 +79,13 @@ export class Contact {
     name: ['', [Validators.required, Validators.minLength(2)]],
     phone: ['', [Validators.required, Validators.pattern(EG_MOBILE)]],
     email: ['', [Validators.email]],
-    interest: ['أسبوع تجربة مجاني'],
+    interest: ['حصة تجربة مجانية'],
     message: [''],
   });
+
+  protected pick(event: Event): string {
+    return (event.target as HTMLSelectElement).value;
+  }
 
   protected invalid(control: keyof typeof this.form.controls): boolean {
     const c = this.form.controls[control];

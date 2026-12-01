@@ -129,7 +129,7 @@ const ANNUAL_DISCOUNT = 0.2;
         <header class="section-head">
           <span class="eyebrow">الاشتراكات</span>
           <h2>اختار <span class="text-gold">اشتراكك</span></h2>
-          <p>بدون رسوم اشتراك وبدون مصاريف مخفية. كل الباقات بتبدأ بأسبوع تجربة مجاني.</p>
+          <p>بدون رسوم اشتراك وبدون مصاريف مخفية. وتقدر تجرّب حصة مجانية قبل ما تشترك.</p>
         </header>
 
         <div class="toggle">

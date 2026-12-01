@@ -21,11 +21,48 @@
   p {
     font-weight: 500;
     margin-top: 6px;
+    max-width: 460px;
   }
 
   .btn {
     background: #111;
     color: var(--gold-light);
+    --icon-size: 18px;
+  }
+}
+
+/* Inline free-session booker on the gold banner */
+.booker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  select {
+    min-width: 150px;
+    padding: 13px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 17, 17, 0.25);
+    background: rgba(255, 255, 255, 0.35);
+    color: #111;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:focus {
+      outline: 2px solid #111;
+      outline-offset: 2px;
+    }
+
+    option {
+      background: #fff;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .booker,
+  .booker select,
+  .booker .btn {
+    width: 100%;
   }
 }
 
