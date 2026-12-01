@@ -1,0 +1,364 @@
+/* ===== Head ===== */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+
+  h2 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    margin-top: 8px;
+  }
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.intro {
+  max-width: 440px;
+
+  p {
+    color: var(--muted);
+  }
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-weight: 800;
+  color: var(--muted);
+  direction: ltr;
+  justify-content: flex-end;
+
+  strong {
+    color: var(--gold);
+    font-size: 1.3rem;
+  }
+}
+
+.track {
+  width: 120px;
+  height: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--gold-gradient);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ===== Expanding panels ===== */
+.panels {
+  display: flex;
+  gap: 12px;
+  height: clamp(440px, calc(100vh - 330px), 600px);
+}
+
+.panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    flex-grow 0.75s cubic-bezier(0.7, 0, 0.2, 1),
+    border-color 0.4s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgba(11, 11, 12, 0.97) 0%, rgba(11, 11, 12, 0.55) 45%, rgba(11, 11, 12, 0.15) 100%);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.55);
+    scale: 1.15;
+    transition:
+      filter 0.8s ease,
+      scale 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover img {
+    filter: grayscale(0.6) brightness(0.65);
+  }
+
+  &.active {
+    flex-grow: 5.5;
+    border-color: rgba(212, 165, 55, 0.55);
+    cursor: default;
+
+    img {
+      filter: none;
+      scale: 1;
+    }
+  }
+}
+
+.big-num {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 24px;
+  font-weight: 900;
+  font-size: 5.5rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 207, 107, 0.55);
+  direction: ltr;
+  opacity: 0;
+  translate: 0 -20px;
+  transition:
+    opacity 0.5s ease 0.3s,
+    translate 0.5s ease 0.3s;
+
+  .active & {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Collapsed vertical label */
+.tab {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+
+  .active & {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.tab-num {
+  font-weight: 800;
+  color: var(--gold);
+  direction: ltr;
+}
+
+.tab-title {
+  writing-mode: vertical-rl;
+  font-size: 1.35rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tab-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(212, 165, 55, 0.15);
+  color: var(--gold);
+  --icon-size: 22px;
+}
+
+/* Expanded content (fixed width so text doesn't reflow while the panel grows) */
+.content {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: min(560px, 100%);
+  padding: 32px 36px;
+  opacity: 0;
+  translate: 0 30px;
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease;
+
+  .active & {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.5s ease 0.35s,
+      translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s;
+  }
+
+  h3 {
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    font-weight: 900;
+    margin: 14px 0 8px;
+  }
+
+  > p {
+    color: #d6d2cb;
+  }
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--gold-gradient);
+  color: #111;
+  --icon-size: 22px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-size: 0.8rem;
+  font-weight: 600;
+  --icon-size: 14px;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 22px;
+  font-size: 0.9rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    --icon-size: 16px;
+  }
+
+  app-icon {
+    color: var(--gold);
+  }
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.intensity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  small {
+    color: var(--muted);
+    font-weight: 700;
+  }
+}
+
+.bars {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  direction: ltr;
+
+  span {
+    width: 6px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.15);
+
+    @for $i from 1 through 5 {
+      &:nth-child(#{$i}) {
+        height: #{6 + $i * 4}px;
+      }
+    }
+
+    &.on {
+      background: var(--gold);
+    }
+  }
+}
+
+/* Desktop pinned mode (added by the scroll animation) */
+.programs.is-pinned {
+  min-height: 100vh;
+  padding: calc(var(--header-h) + 28px) 0 32px;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== Mobile: vertical accordion ===== */
+@media (max-width: 899px) {
+  .panels {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .panel {
+    flex: none;
+    height: 84px;
+    transition:
+      height 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+      border-color 0.4s;
+
+    &.active {
+      height: 540px;
+    }
+  }
+
+  .tab {
+    flex-direction: row;
+    padding: 0 20px;
+    gap: 14px;
+  }
+
+  .tab-title {
+    writing-mode: horizontal-tb;
+    flex: 1;
+    text-align: start;
+  }
+
+  .content {
+    padding: 24px 20px;
+  }
+
+  .big-num {
+    font-size: 4rem;
+  }
+
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+}

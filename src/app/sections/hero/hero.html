@@ -1,0 +1,70 @@
+<section class="hero" id="top">
+  <!-- Background photo (parallax layer) -->
+  <div class="bg" aria-hidden="true">
+    <img
+      src="images/hero-1920.webp"
+      srcset="images/hero-960.webp 960w, images/hero-1920.webp 1920w"
+      sizes="100vw"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="watermark" aria-hidden="true">GOLDEN</div>
+
+  <div class="container content">
+    <div class="copy">
+      <span class="pill">📍 {{ gym.branch }}</span>
+      <h1>
+        مفيش أعذار.<br />
+        <span class="text-gold">فيه نتايج.</span>
+      </h1>
+      <p class="lead">
+        كل تمرينة بتقرّبك خطوة من النسخة الأقوى منك. أجهزة حديثة، كباتن محترفين، حصص جماعية ومكملات
+        أصلية — والباقي عليك.
+      </p>
+      <div class="ctas">
+        <a href="#pricing" class="btn btn--gold">
+          ابدأ أسبوعك المجاني <app-icon name="arrow" class="flip-rtl" />
+        </a>
+        <a href="#shop" class="btn btn--outline">تسوّق المكملات</a>
+      </div>
+      <ul class="perks">
+        <li><app-icon name="check" /> أسبوع تجربة مجاني</li>
+        <li><app-icon name="check" /> بدون رسوم اشتراك</li>
+        <li><app-icon name="check" /> مواعيد خاصة للسيدات</li>
+      </ul>
+    </div>
+
+    <div class="float float--a" aria-hidden="true">
+      <app-icon name="flame" />
+      <div>
+        <strong>640 سعر حراري</strong>
+        <small>في حصة HIIT</small>
+      </div>
+    </div>
+    <div class="float float--b" aria-hidden="true">
+      <app-icon name="dumbbell" />
+      <div>
+        <strong>مكملات أصلية</strong>
+        <small>متاحة في الجيم</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="container stats-wrap">
+    <dl class="stats">
+      @for (stat of stats; track stat.label) {
+        <div class="stat">
+          <dt>{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  <a href="#programs" class="scroll-hint" aria-label="انزل للبرامج">
+    <span class="mouse"><span></span></span>
+  </a>
+</section>

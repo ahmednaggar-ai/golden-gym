@@ -1,0 +1,89 @@
+<section class="section programs" id="programs">
+  <div class="container">
+    <header class="head">
+      <div>
+        <span class="eyebrow">بنقدّم إيه</span>
+        <h2>برامج لكل <span class="text-gold">هدف</span></h2>
+      </div>
+      <div class="intro">
+        <p>
+          سواء عايز تخس، تبني عضل، أو تتعلم ملاكمة — عندنا البرنامج والكابتن المناسب ليك. اختار
+          برنامجك واحجز أول حصة مجانًا.
+        </p>
+        <div class="counter" aria-hidden="true">
+          <strong>{{ pad(active() + 1) }}</strong>
+          <span class="track">
+            <span class="fill" [style.--p]="(active() + 1) / programs.length"></span>
+          </span>
+          <span>{{ pad(programs.length) }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="panels">
+      @for (p of programs; track p.title; let i = $index) {
+        <article
+          class="panel"
+          [class.active]="active() === i"
+          (mouseenter)="select(i)"
+          (click)="select(i)"
+        >
+          <img
+            [src]="'images/programs/' + p.image + '.webp'"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="big-num" aria-hidden="true">{{ pad(i + 1) }}</span>
+
+          <!-- Collapsed label -->
+          <button
+            type="button"
+            class="tab"
+            [attr.aria-expanded]="active() === i"
+            [attr.aria-controls]="'program-' + i"
+            (focus)="select(i)"
+          >
+            <span class="tab-num">{{ pad(i + 1) }}</span>
+            <span class="tab-title">{{ p.title }}</span>
+            <span class="tab-icon"><app-icon [name]="p.icon" /></span>
+          </button>
+
+          <!-- Expanded content -->
+          <div class="content" [id]="'program-' + i" [attr.inert]="active() === i ? null : ''">
+            <div class="chips">
+              <span class="badge"><app-icon [name]="p.icon" /></span>
+              <span class="chip"><app-icon name="clock" /> {{ p.duration }}</span>
+              <span class="chip">{{ p.level }}</span>
+            </div>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            <ul class="benefits">
+              @for (b of p.benefits; track b) {
+                <li><app-icon name="check" /> {{ b }}</li>
+              }
+            </ul>
+            <div class="foot">
+              <div class="intensity" [attr.aria-label]="'الشدة ' + p.intensity + ' من 5'">
+                <small>الشدة</small>
+                <span class="bars">
+                  @for (n of levels; track n) {
+                    <span [class.on]="n <= p.intensity"></span>
+                  }
+                </span>
+              </div>
+              <a
+                class="btn btn--gold"
+                [href]="bookLink(p.title)"
+                target="_blank"
+                rel="noopener"
+              >
+                احجز حصة مجانية
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

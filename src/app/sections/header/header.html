@@ -1,0 +1,83 @@
+<span class="progress" aria-hidden="true"></span>
+
+<div class="shell">
+  <a href="#top" class="logo" (click)="go('top')" aria-label="جولدن جيم — الرئيسية">
+    <span class="logo-mark"><app-icon name="dumbbell" /></span>
+    <span class="logo-text">
+      <strong>جولدن <span class="text-gold">جيم</span></strong>
+      <small>GOLDEN GYM · 2</small>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="القائمة الرئيسية">
+    @for (link of links; track link.id) {
+      <a
+        [href]="'#' + link.id"
+        [class.active]="active() === link.id"
+        [attr.aria-current]="active() === link.id ? 'location' : null"
+        (click)="go(link.id)"
+        >{{ link.label }}</a
+      >
+    }
+  </nav>
+
+  <div class="actions">
+    <a
+      class="icon-btn wa"
+      [href]="whatsapp"
+      target="_blank"
+      rel="noopener"
+      aria-label="راسلنا على واتساب"
+    >
+      <app-icon name="whatsapp" />
+    </a>
+    <a href="#pricing" class="btn btn--gold cta" (click)="go('pricing')">اشترك الآن</a>
+    <button
+      type="button"
+      class="burger"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-menu"
+      [attr.aria-label]="menuOpen() ? 'إغلاق القائمة' : 'فتح القائمة'"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</div>
+
+<!-- Full-screen menu (mobile & tablet) -->
+<div
+  id="mobile-menu"
+  class="drawer"
+  [attr.inert]="menuOpen() ? null : ''"
+  [attr.aria-hidden]="!menuOpen()"
+>
+  <nav class="drawer-nav" aria-label="القائمة">
+    @for (link of links; track link.id; let i = $index) {
+      <a
+        [href]="'#' + link.id"
+        [style.--i]="i"
+        [class.active]="active() === link.id"
+        (click)="go(link.id)"
+      >
+        <span class="num">0{{ i + 1 }}</span>
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+
+  <div class="drawer-foot" [style.--i]="links.length">
+    <a href="#pricing" class="btn btn--gold btn--block" (click)="go('pricing')">
+      ابدأ أسبوعك المجاني
+    </a>
+    <div class="drawer-contact">
+      <a [href]="whatsapp" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" /> واتساب
+      </a>
+      <a [href]="'tel:' + phone"><app-icon name="phone" /> اتصل بينا</a>
+    </div>
+    <p><app-icon name="pin" /> {{ gym.branch }}</p>
+  </div>
+</div>

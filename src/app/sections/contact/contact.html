@@ -1,0 +1,92 @@
+<section class="section" id="contact">
+  <div class="container">
+    <div class="cta">
+      <div>
+        <h2>أول أسبوع <span>علينا.</span></h2>
+        <p>احجز أسبوع تجربة مجاني — دخول كامل للصالة وكل الحصص.</p>
+      </div>
+      <a href="#join-form" class="btn">احجز أسبوعك المجاني</a>
+    </div>
+
+    <div class="wrap">
+      <div class="info">
+        <span class="eyebrow">تواصل معنا</span>
+        <h2>زورنا في <span class="text-gold">جولدن جيم</span></h2>
+        <ul>
+          <li><app-icon name="pin" /> {{ gym.branch }} — {{ info.address }}</li>
+          <li>
+            <app-icon name="phone" />
+            <a [href]="'tel:' + info.phone" dir="ltr">{{ info.phone }}</a>
+          </li>
+          <li>
+            <app-icon name="mail" />
+            <a [href]="'https://wa.me/' + info.whatsapp" target="_blank" rel="noopener">راسلنا على واتساب</a>
+          </li>
+          <li>
+            <app-icon name="facebook" />
+            <a [href]="gym.facebook" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+          </li>
+        </ul>
+        <h3>مواعيد العمل</h3>
+        <dl class="hours">
+          @for (h of info.hours; track h.days) {
+            <div>
+              <dt>{{ h.days }}</dt>
+              <dd>{{ h.time }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+
+      <form id="join-form" class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        @if (sent()) {
+          <div class="sent" role="status">
+            <app-icon name="check" />
+            <div>
+              <strong>شكرًا! وصلتنا رسالتك.</strong>
+              <p>هنكلمك خلال 24 ساعة عشان نحجزلك أسبوع التجربة.</p>
+            </div>
+          </div>
+        }
+        <div class="field">
+          <label for="c-name">الاسم بالكامل *</label>
+          <input id="c-name" formControlName="name" autocomplete="name" />
+          @if (invalid('name')) {
+            <span class="error">من فضلك اكتب اسمك.</span>
+          }
+        </div>
+        <div class="field">
+          <label for="c-phone">رقم الموبايل *</label>
+          <input id="c-phone" type="tel" dir="ltr" formControlName="phone" autocomplete="tel" />
+          @if (invalid('phone')) {
+            <span class="error">اكتب رقم موبايل صحيح (11 رقم).</span>
+          }
+        </div>
+        <div class="field">
+          <label for="c-email">البريد الإلكتروني</label>
+          <input id="c-email" type="email" dir="ltr" formControlName="email" autocomplete="email" />
+          @if (invalid('email')) {
+            <span class="error">البريد الإلكتروني غير صحيح.</span>
+          }
+        </div>
+        <div class="field">
+          <label for="c-interest">مهتم بـ</label>
+          <select id="c-interest" formControlName="interest">
+            <option>أسبوع تجربة مجاني</option>
+            @for (p of plans; track p.name) {
+              <option>اشتراك {{ p.name }}</option>
+            }
+            <option>تدريب شخصي</option>
+            <option>حجز حصة</option>
+            <option>مكملات غذائية</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="c-message">رسالتك</label>
+          <textarea id="c-message" rows="4" formControlName="message"></textarea>
+        </div>
+        <button type="submit" class="btn btn--gold full">إرسال</button>
+      </form>
+    </div>
+  </div>
+</section>

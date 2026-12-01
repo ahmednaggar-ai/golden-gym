@@ -1,0 +1,154 @@
+<ng-template #picture let-p>
+  @if (p.image) {
+    <img class="pic photo" [src]="'images/products/' + p.image" [alt]="p.name" loading="lazy" decoding="async" />
+  } @else {
+    <div class="pic tub" [class.gear]="p.category === 'أدوات'" aria-hidden="true">
+      <div class="lid"></div>
+      <div class="label">
+        <span class="brand">GOLDEN</span>
+        <span class="pname">{{ p.name }}</span>
+      </div>
+    </div>
+  }
+  <span class="podium" aria-hidden="true"></span>
+</ng-template>
+
+<section class="section" id="shop">
+  <div class="container">
+    <header class="section-head">
+      <span class="eyebrow">متجر جولدن جيم</span>
+      <h2>مكملات غذائية <span class="text-gold">ومستلزمات</span></h2>
+      <p>
+        مكملات أصلية ومستلزمات تمرين مختارة بعناية من الكباتن. المشتركين ليهم خصم لحد 20% —
+        استلم من الريسبشن أو اطلب توصيل.
+      </p>
+    </header>
+
+    <div class="perks">
+      <div><span><app-icon name="check" /></span> أصلية 100% ومضمونة</div>
+      <div><span><app-icon name="star" /></span> ترشيحات الكباتن</div>
+      <div><span><app-icon name="dumbbell" /></span> خصم المشتركين لحد 20%</div>
+      <div><span><app-icon name="whatsapp" /></span> اطلب على واتساب</div>
+    </div>
+
+    <!-- Spotlight product -->
+    @if (featured(); as f) {
+      <article class="spotlight" [style.--label]="f.color" [style.--label-text]="labelText(f.color)">
+        <div class="spot-stage">
+          <ng-container *ngTemplateOutlet="picture; context: { $implicit: f }" />
+          @if (discount(f); as off) {
+            <span class="off">خصم {{ off }}%</span>
+          }
+        </div>
+        <div class="spot-copy">
+          <span class="badge">{{ f.badge ?? 'منتج مميز' }}</span>
+          <h3>{{ f.name }}</h3>
+          <div class="rating" [attr.aria-label]="'التقييم ' + f.rating + ' من 5'">
+            @for (s of stars; track s) {
+              <app-icon name="star" [class.dim]="s > f.rating + 0.5" />
+            }
+            <span>{{ f.rating }}</span>
+          </div>
+          @if (f.description) {
+            <p>{{ f.description }}</p>
+          }
+          <div class="specs">
+            <span>{{ f.size }}</span>
+            @if (f.flavor) {
+              <span>{{ f.flavor }}</span>
+            }
+            <span>{{ f.category }}</span>
+          </div>
+          <div class="spot-buy">
+            <div class="price big">
+              {{ f.price | price }}
+              @if (f.oldPrice) {
+                <s>{{ f.oldPrice | price }}</s>
+              }
+            </div>
+            <a class="btn btn--gold" [href]="orderLink(f)" target="_blank" rel="noopener">
+              <app-icon name="whatsapp" /> اطلب دلوقتي
+            </a>
+          </div>
+        </div>
+      </article>
+    }
+
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="تصفية حسب القسم">
+        @for (f of filters; track f) {
+          <button
+            type="button"
+            class="chip"
+            [class.active]="filter() === f"
+            [attr.aria-pressed]="filter() === f"
+            (click)="filter.set(f)"
+          >
+            {{ f }} <span class="count">{{ count(f) }}</span>
+          </button>
+        }
+      </div>
+      <div class="controls">
+        <label class="sr-only" for="shop-search">ابحث عن منتج</label>
+        <input id="shop-search" type="search" placeholder="ابحث…" [value]="query()" (input)="onSearch($event)" />
+        <label class="sr-only" for="shop-sort">ترتيب المنتجات</label>
+        <select id="shop-sort" [value]="sort()" (change)="onSort($event)">
+          <option value="featured">المميز</option>
+          <option value="price-asc">السعر: من الأقل</option>
+          <option value="price-desc">السعر: من الأعلى</option>
+          <option value="rating">الأعلى تقييمًا</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid">
+      @for (p of products(); track p.id) {
+        <article class="product">
+          <div class="stage" [style.--label]="p.color" [style.--label-text]="labelText(p.color)">
+            @if (p.badge) {
+              <span class="badge">{{ p.badge }}</span>
+            }
+            @if (discount(p); as off) {
+              <span class="off">-{{ off }}%</span>
+            }
+            <ng-container *ngTemplateOutlet="picture; context: { $implicit: p }" />
+          </div>
+          <div class="body">
+            <div class="top">
+              <span class="cat">{{ p.category }}</span>
+              <span class="rating" [attr.aria-label]="'التقييم ' + p.rating + ' من 5'">
+                <app-icon name="star" /> {{ p.rating }}
+              </span>
+            </div>
+            <h3>{{ p.name }}</h3>
+            <p class="meta">
+              {{ p.size }}
+              @if (p.flavor) {
+                · {{ p.flavor }}
+              }
+            </p>
+            <div class="buy">
+              <div class="price">
+                {{ p.price | price }}
+                @if (p.oldPrice) {
+                  <s>{{ p.oldPrice | price }}</s>
+                }
+              </div>
+              <a
+                class="order"
+                [href]="orderLink(p)"
+                target="_blank"
+                rel="noopener"
+                [attr.aria-label]="'اطلب ' + p.name + ' على واتساب'"
+              >
+                <app-icon name="whatsapp" /> اطلب
+              </a>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty">مفيش منتجات مطابقة للبحث.</p>
+      }
+    </div>
+  </div>
+</section>

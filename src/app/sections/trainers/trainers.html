@@ -1,0 +1,84 @@
+<section class="section trainers" id="trainers">
+  <div class="marquee" aria-hidden="true">
+    <span>COACHES · الكباتن · COACHES · الكباتن · COACHES · الكباتن ·</span>
+  </div>
+
+  <div class="container layout">
+    <header class="intro">
+      <span class="eyebrow">فريق التدريب</span>
+      <h2>كباتن بيوصّلوك <span class="text-gold">للنتيجة</span></h2>
+      <p>مدربين معتمدين وأصحاب خبرة، وبيتابعوا تقدّمك خطوة بخطوة — من أول يوم لحد ما توصل لهدفك.</p>
+
+      <dl class="facts">
+        <div>
+          <dd>{{ trainers.length }}</dd>
+          <dt>كباتن</dt>
+        </div>
+        <div>
+          <dd>+{{ totalYears }}</dd>
+          <dt>سنة خبرة</dt>
+        </div>
+        <div>
+          <dd>1:1</dd>
+          <dt>تدريب شخصي</dt>
+        </div>
+      </dl>
+
+      <a class="btn btn--gold" [href]="ptLink" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" /> احجز تدريب شخصي
+      </a>
+
+      <div class="progress" aria-hidden="true"><span class="fill"></span></div>
+    </header>
+
+    <div class="rail">
+    <div class="track">
+      @for (t of trainers; track t.name; let i = $index) {
+        <article class="coach">
+          <div class="visual">
+            @if (t.photo) {
+              <img class="portrait" [src]="'images/trainers/' + t.photo" [alt]="t.name" loading="lazy" />
+            } @else {
+              <img
+                class="backdrop"
+                [src]="'images/programs/' + t.backdrop + '.webp'"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="mono" aria-hidden="true">{{ t.initials }}</span>
+            }
+            <span class="num" aria-hidden="true">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+            <span class="exp"><strong>{{ t.years }}</strong> سنة خبرة</span>
+            <div class="name">
+              <span class="role">{{ t.role }}</span>
+              <h3>{{ t.name }}</h3>
+            </div>
+          </div>
+
+          <div class="info">
+            <p class="bio">{{ t.bio }}</p>
+            <div class="tags">
+              @for (s of t.specialties; track s) {
+                <span>{{ s }}</span>
+              }
+            </div>
+            <div class="row">
+              <span class="cert"><app-icon name="check" /> {{ t.cert }}</span>
+              <a
+                class="book"
+                [href]="bookLink(t.name)"
+                target="_blank"
+                rel="noopener"
+                [attr.aria-label]="'احجز مع ' + t.name"
+              >
+                احجز <app-icon name="arrow" class="flip-rtl" />
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+    </div>
+  </div>
+</section>

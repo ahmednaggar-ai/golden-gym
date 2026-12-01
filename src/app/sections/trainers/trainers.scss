@@ -1,0 +1,372 @@
+.trainers {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Giant outlined word drifting behind the section */
+.marquee {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  translate: 0 -50%;
+  z-index: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  direction: ltr;
+
+  span {
+    display: inline-block;
+    font-weight: 900;
+    font-size: clamp(6rem, 16vw, 15rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212, 165, 55, 0.12);
+  }
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ===== Intro ===== */
+.intro {
+  max-width: 560px;
+
+  h2 {
+    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+    margin: 8px 0 14px;
+  }
+
+  > p {
+    color: var(--muted);
+  }
+
+  .btn {
+    margin-top: 26px;
+    --icon-size: 18px;
+  }
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.facts {
+  display: flex;
+  gap: 28px;
+  margin: 26px 0 0;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--gold);
+    direction: ltr;
+    text-align: start;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+}
+
+.progress {
+  display: none;
+  height: 2px;
+  margin-top: 32px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--gold-gradient);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+:host-context([dir='ltr']) .fill {
+  transform-origin: left;
+}
+
+/* ===== Card track (native swipe by default) ===== */
+.track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dark) transparent;
+}
+
+.coach {
+  flex: 0 0 clamp(270px, 80vw, 340px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  transition:
+    translate 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+
+  &:hover {
+    translate: 0 -6px;
+    border-color: rgba(212, 165, 55, 0.55);
+    box-shadow: 0 30px 60px -30px rgba(212, 165, 55, 0.4);
+
+    .backdrop,
+    .portrait {
+      scale: 1.08;
+    }
+
+    .backdrop {
+      filter: grayscale(0.3) brightness(0.5);
+    }
+
+    .portrait {
+      filter: none;
+    }
+  }
+}
+
+.visual {
+  position: relative;
+  aspect-ratio: 4 / 4.3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 105%, rgba(212, 165, 55, 0.35), transparent 70%),
+      linear-gradient(to top, var(--surface) 2%, rgba(24, 24, 27, 0.75) 22%, transparent 50%);
+  }
+}
+
+.portrait {
+  object-position: center 20%;
+  filter: grayscale(0.35) contrast(1.05);
+}
+
+/* Name & role overlaid on the bottom of the photo */
+.name {
+  position: absolute;
+  inset-inline: 22px;
+  bottom: 14px;
+
+  h3 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.2;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.backdrop,
+.portrait {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.6s ease;
+}
+
+.backdrop {
+  filter: grayscale(1) brightness(0.32) contrast(1.1);
+}
+
+.mono {
+  font-size: clamp(6rem, 10vw, 8.5rem);
+  font-weight: 900;
+  line-height: 1;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 30px rgba(212, 165, 55, 0.35));
+}
+
+.num {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 18px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.55);
+  direction: ltr;
+}
+
+.exp {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 11, 12, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  color: var(--muted);
+
+  strong {
+    color: var(--gold-light);
+    font-size: 0.95rem;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 4px 22px 22px;
+}
+
+.role {
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.bio {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 14px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+
+  span {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  --icon-size: 15px;
+
+  app-icon {
+    color: var(--gold);
+  }
+}
+
+.book {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 0.85rem;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  --icon-size: 16px;
+
+  &:hover {
+    background: var(--gold);
+    color: #111;
+  }
+}
+
+/* ===== Desktop pinned horizontal mode (added by the scroll animation) ===== */
+.trainers.is-horizontal {
+  height: 100vh;
+  padding: 0;
+  display: flex;
+  align-items: center;
+
+  .layout {
+    flex-direction: row;
+    align-items: center;
+    gap: 56px;
+    padding-top: var(--header-h);
+  }
+
+  .intro {
+    flex: 0 0 340px;
+  }
+
+  .progress {
+    display: block;
+  }
+
+  .intro {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Fixed viewport for the moving track: clipped on the intro side so cards slide out of
+     sight instead of passing over the text, open on the far side to the screen edge. */
+  .rail {
+    flex: 1;
+    min-width: 0;
+    clip-path: inset(-20% 0 -20% -100vw);
+  }
+
+  .track {
+    overflow: visible;
+    padding: 0;
+    perspective: 1400px;
+  }
+
+  .coach {
+    /* also bounded by viewport height so a whole card always fits */
+    flex-basis: clamp(250px, min(23vw, calc((100vh - 330px) * 0.92)), 330px);
+  }
+}
+
+:host-context([dir='ltr']) .trainers.is-horizontal .rail {
+  clip-path: inset(-20% -100vw -20% 0);
+}

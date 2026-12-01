@@ -1,0 +1,450 @@
+/* ===== Trust strip ===== */
+.perks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 40px;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(212, 165, 55, 0.12);
+    color: var(--gold);
+    --icon-size: 17px;
+  }
+}
+
+/* ===== Product picture on a lit stage (shared by spotlight + cards) ===== */
+.stage,
+.spot-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(212, 165, 55, 0.22), transparent 58%),
+    radial-gradient(circle at 50% 120%, rgba(255, 255, 255, 0.06), transparent 50%),
+    var(--surface-2);
+}
+
+.pic {
+  position: relative;
+  z-index: 1;
+  transition:
+    scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Product photos fill the frame (styled shots, not cut-outs) */
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.94) contrast(1.04);
+
+  + .podium {
+    display: none;
+  }
+}
+
+/* Soft bottom fade so light photos blend into the dark card */
+.stage:has(.photo)::after,
+.spot-stage:has(.photo)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(24, 24, 27, 0.55), transparent 35%);
+}
+
+.podium {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: 56%;
+  height: 9%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.75), transparent 70%);
+}
+
+/* Drawn container fallback */
+.tub {
+  width: 110px;
+  height: 140px;
+  border-radius: 14px 14px 18px 18px;
+  background: linear-gradient(90deg, #0d0d0f, #2a2a2f 45%, #0d0d0f);
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.7);
+
+  &.gear {
+    width: 90px;
+    border-radius: 12px;
+  }
+}
+
+.lid {
+  position: absolute;
+  top: -12px;
+  inset-inline: 6px;
+  height: 18px;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--gold-gradient);
+}
+
+.label {
+  position: absolute;
+  inset-inline: 0;
+  top: 36px;
+  padding: 8px 6px;
+  background: var(--label);
+  color: var(--label-text);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+
+.pname {
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.badge,
+.off {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.badge {
+  inset-inline-start: 12px;
+  background: var(--gold);
+  color: #111;
+}
+
+.off {
+  inset-inline-end: 12px;
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ===== Spotlight banner ===== */
+.spotlight {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  margin-bottom: 48px;
+  border: 1px solid rgba(212, 165, 55, 0.35);
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(212, 165, 55, 0.08), var(--surface) 40%);
+
+  &:hover .pic {
+    scale: 1.05;
+    rotate: -4deg;
+    translate: 0 -8px;
+  }
+}
+
+.spot-stage {
+  min-height: 380px;
+
+  .tub {
+    zoom: 1.7;
+  }
+
+  .badge {
+    display: none;
+  }
+}
+
+.spot-copy {
+  padding: 40px 44px;
+  align-self: center;
+
+  .badge {
+    position: static;
+    display: inline-block;
+  }
+
+  h3 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 900;
+    margin: 12px 0 6px;
+  }
+
+  p {
+    color: var(--muted);
+    margin: 14px 0 18px;
+  }
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  span {
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+}
+
+.spot-buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  --icon-size: 18px;
+}
+
+/* ===== Toolbar ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+
+  .chips {
+    margin: 0;
+    justify-content: flex-start;
+  }
+}
+
+.count {
+  margin-inline-start: 4px;
+  font-size: 0.72rem;
+  opacity: 0.65;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+
+  input,
+  select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 16px;
+
+    &:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+  }
+
+  input {
+    width: 180px;
+  }
+}
+
+/* ===== Cards ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  transition:
+    translate 0.3s ease,
+    border-color 0.3s ease;
+
+  &:hover {
+    translate: 0 -6px;
+    border-color: rgba(212, 165, 55, 0.5);
+
+    .pic {
+      scale: 1.08;
+      rotate: -4deg;
+      translate: 0 -6px;
+    }
+  }
+}
+
+.stage {
+  aspect-ratio: 1;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-top: 6px;
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cat {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  --icon-size: 14px;
+
+  .dim {
+    opacity: 0.25;
+  }
+
+  .spot-copy & {
+    --icon-size: 18px;
+    font-size: 1rem;
+  }
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.buy {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.price {
+  font-weight: 900;
+  font-size: 1.15rem;
+
+  &.big {
+    font-size: 2rem;
+  }
+
+  s {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+}
+
+.order {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--gold-gradient);
+  color: #111;
+  font-weight: 800;
+  font-size: 0.88rem;
+  transition: box-shadow 0.2s;
+  --icon-size: 17px;
+
+  &:hover {
+    box-shadow: 0 8px 20px -8px rgba(212, 165, 55, 0.8);
+  }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 48px 0;
+}
+
+@media (max-width: 900px) {
+  .perks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .spot-stage {
+    min-height: 300px;
+  }
+
+  .spot-copy {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .controls {
+    width: 100%;
+
+    input {
+      flex: 1;
+      width: auto;
+    }
+  }
+}
+
+/* Full-bleed photos only zoom on hover (rotating/lifting would expose the frame edges) */
+.product:hover .photo,
+.spotlight:hover .photo {
+  rotate: 0deg;
+  translate: 0 0;
+  scale: 1.07;
+}
