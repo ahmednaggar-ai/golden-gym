@@ -122,6 +122,25 @@ const ANNUAL_DISCOUNT = 0.2;
       flex-shrink: 0;
       margin-top: 3px;
     }
+    @media (max-width: 640px) {
+      .grid {
+        gap: 18px;
+      }
+      .plan {
+        padding: 28px 22px;
+      }
+      .price {
+        margin: 16px 0;
+        font-size: 2.4rem;
+      }
+      ul {
+        margin-bottom: 24px;
+        gap: 10px;
+      }
+      li {
+        font-size: 0.9rem;
+      }
+    }
   `,
   template: `
     <section class="section section--alt" id="pricing">

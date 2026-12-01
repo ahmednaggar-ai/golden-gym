@@ -46,14 +46,38 @@ import { refreshScroll, revealHead, scrollFx, wipe } from '../../core/scroll-fx'
       padding: 10px 18px;
       font-size: 0.75rem;
     }
+    /* Mobile: compact two-line row — time | name + coach / duration | book */
     @media (max-width: 640px) {
       .slot {
-        grid-template-columns: 70px 1fr;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+          'time info btn'
+          'time dur btn';
+        gap: 2px 14px;
+        padding: 14px 16px;
       }
-      .dur,
+      .time {
+        grid-area: time;
+        font-size: 1.4rem;
+        font-weight: 800;
+      }
+      .slot > div {
+        grid-area: info;
+      }
+      .name {
+        font-size: 0.95rem;
+      }
+      .coach {
+        font-size: 0.8rem;
+      }
+      .dur {
+        grid-area: dur;
+        font-size: 0.78rem;
+        --icon-size: 13px;
+      }
       .btn {
-        grid-column: 2;
-        justify-self: start;
+        grid-area: btn;
+        padding: 8px 14px;
       }
     }
   `,

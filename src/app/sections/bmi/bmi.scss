@@ -316,6 +316,7 @@ text {
   gap: 10px;
 
   .btn {
+    flex: 1 1 auto;
     padding: 11px 20px;
     --icon-size: 18px;
   }

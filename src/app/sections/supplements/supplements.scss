@@ -431,13 +431,144 @@
 }
 
 @media (max-width: 640px) {
+  .toolbar {
+    gap: 12px;
+
+    .chips {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  /* Search + sort share one row and are allowed to shrink (previously overflowed the screen) */
   .controls {
     width: 100%;
 
     input {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
       width: auto;
     }
+
+    select {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 48%;
+    }
+  }
+
+  .perks {
+    gap: 8px;
+    margin-bottom: 28px;
+
+    div {
+      padding: 10px 12px;
+      gap: 8px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    span {
+      width: 28px;
+      height: 28px;
+      --icon-size: 14px;
+    }
+  }
+
+  .spot-stage {
+    min-height: 240px;
+  }
+
+  .spot-copy {
+    padding: 22px 18px;
+
+    h3 {
+      font-size: 1.8rem;
+    }
+  }
+
+  .spot-buy {
+    margin-top: 20px;
+    padding-top: 18px;
+
+    .btn {
+      flex: 1;
+    }
+  }
+
+  .price.big {
+    font-size: 1.7rem;
+  }
+
+  /* Two products per row */
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .product {
+    border-radius: 16px;
+  }
+
+  .badge,
+  .off {
+    top: 8px;
+    padding: 3px 8px;
+    font-size: 0.62rem;
+  }
+
+  .badge {
+    inset-inline-start: 8px;
+  }
+
+  .off {
+    inset-inline-end: 8px;
+  }
+
+  .tub {
+    zoom: 0.75;
+  }
+
+  .body {
+    padding: 10px 12px 12px;
+
+    h3 {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+  }
+
+  .cat,
+  .rating {
+    font-size: 0.7rem;
+  }
+
+  .meta {
+    font-size: 0.72rem;
+  }
+
+  /* Price on top, full-width order button below */
+  .buy {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .price {
+    font-size: 1rem;
+
+    s {
+      display: inline;
+      margin-inline-start: 6px;
+      font-size: 0.72rem;
+    }
+  }
+
+  .order {
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.82rem;
   }
 }
 

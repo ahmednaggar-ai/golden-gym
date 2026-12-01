@@ -93,9 +93,23 @@ import { Icon } from '../../core/icon';
         grid-template-columns: 1fr 1fr;
       }
     }
+    /* Mobile: brand and newsletter full width, the two link lists side by side */
     @media (max-width: 520px) {
+      footer {
+        padding: 56px 0 24px;
+      }
       .grid {
-        grid-template-columns: 1fr;
+        gap: 28px 20px;
+      }
+      .grid > div:first-child,
+      .grid > div:last-child {
+        grid-column: 1 / -1;
+      }
+      .bottom {
+        margin-top: 36px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
       }
     }
   `,

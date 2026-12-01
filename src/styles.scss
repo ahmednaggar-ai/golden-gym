@@ -283,6 +283,35 @@ textarea {
   .section {
     padding: 72px 0;
   }
+
+  .section-head {
+    margin-bottom: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  /* Filter/tab chip rows: one swipeable line instead of wrapping onto several rows.
+     (Scoped to [role] so decorative .chips groups elsewhere are unaffected.) */
+  .chips[role] {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: -18px;
+    padding: 2px 18px 6px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: none;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
